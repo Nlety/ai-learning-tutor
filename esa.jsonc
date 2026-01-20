@@ -1,0 +1,7 @@
+{
+    "name": "ai-learning-tutor",
+    "entry": "./edge-functions/tutor-storage.js",
+    "assets": {
+        "directory": "./"
+    }
+}

@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI 学习导师 - AI Learning Tutor</title>
+    <meta name="description" content="AI驱动的知识讲解">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/crypto-js/4.2.0/crypto-js.min.js"></script>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body class="min-h-screen bg-gradient-to-br from-emerald-50 via-teal-50 to-cyan-50 font-sans">
+    <div id="app" class="min-h-screen">
+        <header class="px-6 py-4 bg-emerald-700 text-white">
+            <div class="max-w-4xl mx-auto flex items-center justify-between">
+                <div class="flex items-center gap-3">
+                    <span class="text-3xl">📚</span>
+                    <div>
+                        <h1 class="text-xl font-bold">AI 学习导师</h1>
+                        <p class="text-xs text-emerald-200">任何问题，分步讲解</p>
+                    </div>
+                </div>
+                <button id="btn-settings" class="p-2 text-emerald-200 hover:text-white"><svg class="w-5 h-5" fill="none"
+                        stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                    </svg></button>
+            </div>
+        </header>
+
+        <main class="max-w-4xl mx-auto px-6 py-8">
+            <!-- 黑板区域 -->
+            <div class="blackboard p-8 mb-6">
+                <div id="lesson-content" class="text-white leading-loose">
+                    <div class="text-center text-emerald-200/60 py-12">
+                        <span class="text-6xl mb-4 block">🎓</span>
+                        <p class="text-xl">有什么问题想要学习？</p>
+                        <p class="text-sm mt-2">我会用通俗易懂的方式一步步讲解</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 提问区 -->
+            <div class="bg-white rounded-2xl shadow-lg p-6">
+                <div class="flex gap-4 mb-4">
+                    <input id="question-input" type="text" placeholder="输入你想学习的问题，如：什么是量子力学？"
+                        class="flex-1 px-4 py-3 bg-emerald-50 border border-emerald-200 rounded-xl text-emerald-800 focus:ring-2 focus:ring-emerald-500 text-lg">
+                    <button id="btn-ask"
+                        class="px-8 py-3 bg-gradient-to-r from-emerald-500 to-teal-500 text-white font-bold rounded-xl hover:opacity-90">🎯
+                        提问</button>
+                </div>
+                <div class="flex flex-wrap gap-2">
+                    <span class="text-sm text-emerald-600">热门问题:</span>
+                    <button class="example-btn" data-q="什么是人工智能？">🤖 人工智能</button>
+                    <button class="example-btn" data-q="光合作用是怎么回事？">🌱 光合作用</button>
+                    <button class="example-btn" data-q="相对论如何理解？">⚛️ 相对论</button>
+                    <button class="example-btn" data-q="经济学供需关系是什么？">📈 供需关系</button>
+                    <button class="example-btn" data-q="如何理解递归算法？">💻 递归算法</button>
+                </div>
+            </div>
+
+            <!-- 追问区 -->
+            <div id="followup-area" class="hidden mt-6 flex gap-4">
+                <input id="followup-input" type="text" placeholder="还有什么不明白的？继续追问..."
+                    class="flex-1 px-4 py-3 bg-white border border-emerald-200 rounded-xl text-emerald-800 focus:ring-2 focus:ring-emerald-500">
+                <button id="btn-followup"
+                    class="px-6 py-3 bg-white border-2 border-emerald-500 text-emerald-600 font-bold rounded-xl hover:bg-emerald-50">🙋
+                    追问</button>
+            </div>
+        </main>
+    </div>
+
+    <div id="settings-modal" class="fixed inset-0 bg-black/50 backdrop-blur-sm z-50 hidden items-center justify-center">
+        <div class="bg-white rounded-2xl shadow-2xl w-full max-w-md mx-4">
+            <div class="px-6 py-4 border-b border-emerald-100 flex items-center justify-between">
+                <h3 class="text-lg font-semibold text-emerald-700">模型设置</h3><button id="btn-close-settings"
+                    class="text-emerald-400 hover:text-emerald-600"><svg class="w-5 h-5" fill="none"
+                        stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M6 18L18 6M6 6l12 12" />
+                    </svg></button>
+            </div>
+            <div class="p-6 space-y-4">
+                <div><label class="block text-sm font-medium text-emerald-700 mb-1">API 地址</label><input id="api-url"
+                        type="text"
+                        class="w-full px-4 py-2 bg-emerald-50 border border-emerald-200 rounded-xl focus:ring-2 focus:ring-emerald-500">
+                </div>
+                <div><label class="block text-sm font-medium text-emerald-700 mb-1">API Key</label><input id="api-key"
+                        type="password"
+                        class="w-full px-4 py-2 bg-emerald-50 border border-emerald-200 rounded-xl focus:ring-2 focus:ring-emerald-500">
+                </div>
+                <div><label class="block text-sm font-medium text-emerald-700 mb-1">模型名称</label><input id="model-name"
+                        type="text"
+                        class="w-full px-4 py-2 bg-emerald-50 border border-emerald-200 rounded-xl focus:ring-2 focus:ring-emerald-500">
+                </div>
+            </div>
+            <div class="px-6 py-4 border-t border-emerald-100 flex justify-end gap-3"><button id="btn-cancel-settings"
+                    class="px-4 py-2 text-emerald-500 rounded-xl">取消</button><button id="btn-save-settings"
+                    class="px-4 py-2 bg-gradient-to-r from-emerald-500 to-teal-500 text-white rounded-xl">保存配置</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="toast" class="fixed top-6 right-6 z-50 hidden">
+        <div class="bg-white rounded-xl shadow-2xl px-6 py-4 flex items-center gap-3">
+            <div id="toast-icon" class="w-8 h-8 rounded-full flex items-center justify-center"></div>
+            <div>
+                <p id="toast-title" class="font-semibold text-emerald-800"></p>
+                <p id="toast-message" class="text-sm text-emerald-500"></p>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/aiService.js"></script>
+    <script src="js/storageService.js"></script>
+    <script src="js/app.js"></script>
+</body>
+
+</html>

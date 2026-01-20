@@ -1,0 +1,64 @@
+* {
+    font-family: 'Inter', sans-serif;
+}
+
+#settings-modal.show {
+    display: flex;
+}
+
+.blackboard {
+    background: linear-gradient(135deg, #065f46, #047857);
+    border: 12px solid #92400e;
+    border-radius: 0.5rem;
+    box-shadow: inset 0 0 30px rgba(0, 0, 0, 0.3), 8px 8px 0 #78350f;
+    min-height: 400px;
+}
+
+.example-btn {
+    padding: 0.5rem 1rem;
+    background: #ecfdf5;
+    border: 1px solid #a7f3d0;
+    border-radius: 2rem;
+    color: #047857;
+    font-size: 0.875rem;
+    transition: all 0.3s;
+}
+
+.example-btn:hover {
+    background: #d1fae5;
+}
+
+#lesson-content h2 {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #fcd34d;
+    margin: 1.5rem 0 1rem;
+}
+
+#lesson-content h3 {
+    font-size: 1.125rem;
+    font-weight: 600;
+    color: #a7f3d0;
+    margin: 1rem 0 0.5rem;
+}
+
+#lesson-content strong {
+    color: #fcd34d;
+}
+
+#lesson-content ul,
+#lesson-content ol {
+    margin-left: 1.5rem;
+    margin-bottom: 1rem;
+}
+
+#lesson-content li {
+    margin-bottom: 0.5rem;
+}
+
+#lesson-content code {
+    background: rgba(0, 0, 0, 0.3);
+    padding: 0.125rem 0.5rem;
+    border-radius: 0.25rem;
+    font-family: monospace;
+}
